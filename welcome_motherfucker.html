@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome Motherfucker</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    height: 100vh; overflow: hidden; display: flex;
+    justify-content: center; align-items: center;
+    background: #050505; font-family: 'Courier New', monospace; color: white;
+}
+/* Animated background */
+body::before {
+    content: ""; position: absolute; width: 200%; height: 200%;
+    background: repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(0,255,255,0.08) 50px);
+    animation: move 8s linear infinite;
+}
+@keyframes move { from { transform: translateY(0); } to { transform: translateY(50px); } }
+.container { text-align: center; z-index: 2; }
+h1 {
+    font-size: clamp(2rem, 7vw, 5rem); letter-spacing: 5px; color: #fff;
+    text-shadow: 0 0 10px #ff0055, 0 0 25px #ff0055, 0 0 50px #ff0055;
+    animation: pulse 2s infinite alternate, glitch 4s infinite;
+}
+@keyframes pulse {
+    from { transform: scale(1); text-shadow: 0 0 10px #ff0055; }
+    to { transform: scale(1.06); text-shadow: 0 0 30px #ff0055, 0 0 70px #ff0055; }
+}
+@keyframes glitch {
+    0%, 95%, 100% { transform: translate(0); }
+    96% { transform: translate(-3px, 2px); }
+    97% { transform: translate(3px, -2px); }
+    98% { transform: translate(-2px, 0); }
+}
+p {
+    margin-top: 25px; font-size: 14px; letter-spacing: 7px;
+    color: #00ffff; text-shadow: 0 0 15px #00ffff;
+    animation: fade 3s infinite alternate;
+}
+@keyframes fade { from { opacity: 0.3; } to { opacity: 1; } }
+.particle {
+    position: absolute; width: 4px; height: 4px; background: #ff0055;
+    border-radius: 50%; box-shadow: 0 0 15px #ff0055;
+    animation: float 6s infinite linear;
+}
+@keyframes float {
+    from { transform: translateY(100vh); opacity: 0; }
+    50% { opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+button {
+    margin-top: 40px; padding: 13px 30px; background: transparent;
+    border: 1px solid #00ffff; color: #00ffff; font-size: 14px;
+    letter-spacing: 3px; cursor: pointer; box-shadow: 0 0 15px #00ffff;
+    transition: 0.3s;
+}
+button:hover { background: #00ffff; color: black; box-shadow: 0 0 40px #00ffff; }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>WELCOME<br>MOTHERFUCKER</h1>
+    <p>ENTER THE CHAOS</p>
+    <button onclick="vibe()">FEEL THE VIBE</button>
+</div>
+<script>
+for (let i = 0; i < 60; i++) {
+    let particle = document.createElement("div");
+    particle.className = "particle";
+    particle.style.left = Math.random() * 100 + "vw";
+    particle.style.animationDelay = Math.random() * 6 + "s";
+    particle.style.animationDuration = (3 + Math.random() * 6) + "s";
+    document.body.appendChild(particle);
+}
+function vibe() {
+    document.body.style.background =
+        document.body.style.background === "purple" ? "#050505" : "purple";
+}
+</script>
+</body>
+</html>
